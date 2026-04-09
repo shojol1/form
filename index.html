@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>একসাথে স্বপ্ন সমিতি - Membership Registration Form</title>
+    
+    <!-- SolaimanLipi Font -->
+    <link href="https://fonts.maateen.me/solaiman-lipi/font.css" rel="stylesheet">
+    
+    <style>
+        /* ==================== */
+        /* BASE & RESET         */
+        /* ==================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'SolaimanLipi', sans-serif;
+            background-color: #e8e8e8;
+            color: #1a1a1a;
+            line-height: 1.5;
+        }
+
+        /* ==================== */
+        /* MAIN CONTAINER       */
+        /* ==================== */
+        .paper {
+            background: white;
+            width: 210mm;
+            height: 297mm;
+            margin: 0 auto;
+            padding: 12mm;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ==================== */
+        /* HEADER SECTION       */
+        /* ==================== */
+        .header {
+            text-align: center;
+            border-bottom: 2px solid #1a1a1a;
+            padding-bottom: 8px;
+            margin-bottom: 12px;
+        }
+
+        .org-title {
+            font-size: 26px;
+            font-weight: bold;
+            color: #000;
+            margin-bottom: 2px;
+        }
+
+        .form-subtitle {
+            font-size: 14px;
+            color: #333;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* ==================== */
+        /* PHOTO SECTION        */
+        /* ==================== */
+        .photo-section {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .photo-box {
+            width: 100px;
+            height: 125px;
+            border: 1px solid #000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: #fff;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .photo-label {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            background: #000;
+            color: white;
+            text-align: center;
+            padding: 3px;
+            font-size: 11px;
+        }
+
+        .photo-preview {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: none;
+        }
+
+        .upload-placeholder {
+            font-size: 10px;
+            color: #666;
+            text-align: center;
+            padding: 5px;
+            line-height: 1.3;
+        }
+
+        input[type="file"] {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            z-index: 10;
+        }
+
+        /* ==================== */
+        /* FORM SECTIONS        */
+        /* ==================== */
+        .section {
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            background-color: #f0f0f0;
+            color: #000;
+            padding: 5px 12px;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            border: 1px solid #000;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-size: 12px;
+            font-weight: bold;
+            color: #000;
+            display: flex;
+            align-items: center;
+            gap: 3px;
+        }
+
+        label::after {
+            content: ':';
+        }
+
+        /* Input fields - Screen Mode */
+        .input-field {
+            padding: 6px 8px;
+            border: 1px solid #999;
+            font-family: 'SolaimanLipi', sans-serif;
+            font-size: 13px;
+            height: 32px;
+            background: white;
+            width: 100%;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: #000;
+        }
+
+        /* Print Value Display (Hidden in screen) */
+        .print-value {
+            display: none;
+            font-size: 13px;
+            color: #000;
+            border-bottom: 1px solid #000;
+            padding-bottom: 2px;
+            min-height: 24px;
+            padding-top: 4px;
+        }
+
+        .print-value:empty::before {
+            content: '\00a0';
+        }
+
+        /* ==================== */
+        /* ADDRESS GRID         */
+        /* ==================== */
+        .address-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        /* ==================== */
+        /* SIGNATURE SECTION    */
+        /* ==================== */
+        .signature-section {
+            margin-top: auto;
+            padding-top: 20px;
+            display: flex;
+            justify-content: flex-start;
+        }
+
+        .signature-box {
+            border-top: 1px solid #000;
+            padding-top: 8px;
+            text-align: center;
+            width: 200px;
+        }
+
+        .signature-line {
+            height: 30px;
+        }
+
+        .signature-label {
+            font-size: 12px;
+            font-weight: bold;
+            color: #000;
+        }
+
+        .signature-meta {
+            font-size: 10px;
+            color: #333;
+            margin-top: 3px;
+        }
+
+        /* ==================== */
+        /* ACTION BUTTONS       */
+        /* ==================== */
+        .action-bar {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            display: flex;
+            gap: 10px;
+            z-index: 1000;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: 1px solid #000;
+            font-family: 'SolaimanLipi', sans-serif;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .btn-print {
+            background-color: #000;
+            color: white;
+        }
+
+        .btn-print:hover {
+            background-color: #333;
+        }
+
+        .btn-reset {
+            background-color: #fff;
+            color: #000;
+        }
+
+        .btn-reset:hover {
+            background-color: #f0f0f0;
+        }
+
+        /* ==================== */
+        /* PRINT STYLES         */
+        /* ==================== */
+        @media print {
+            @page {
+                size: A4;
+                margin: 0;
+            }
+
+            body {
+                background: white;
+            }
+
+            .paper {
+                box-shadow: none;
+                width: 210mm;
+                height: 297mm;
+                padding: 12mm;
+                margin: 0;
+            }
+
+            /* Hide everything related to input */
+            .action-bar,
+            input[type="file"],
+            .input-field {
+                display: none !important;
+            }
+
+            /* Show print values */
+            .print-value {
+                display: block !important;
+            }
+
+            /* Hide upload placeholder in print */
+            .upload-placeholder {
+                display: none !important;
+            }
+
+            /* Show photo if uploaded */
+            .photo-preview {
+                display: block !important;
+            }
+
+            .photo-box {
+                border: 1px solid #000;
+            }
+
+            .section-title {
+                background-color: #f5f5f5 !important;
+                border: 1px solid #000;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+
+        /* Print Preview Mode Class */
+        .print-preview-mode .input-field,
+        .print-preview-mode input[type="file"],
+        .print-preview-mode .upload-placeholder,
+        .print-preview-mode .action-bar {
+            display: none !important;
+        }
+
+        .print-preview-mode .print-value {
+            display: block !important;
+        }
+
+        .print-preview-mode .photo-preview {
+            display: block !important;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="paper" id="formPaper">
+        <!-- Header Section -->
+        <header class="header">
+            <h1 class="org-title">একসাথে স্বপ্ন সমিতি</h1>
+            <p class="form-subtitle">Membership Registration Form</p>
+        </header>
+
+        <!-- Photo Section -->
+        <div class="photo-section">
+            <div class="photo-box">
+                <input type="file" accept="image/*" onchange="previewImage(this, 'memberPhoto')" />
+                <div class="upload-placeholder">ছবি আপলোড করুন<br>(সদস্য)</div>
+                <img id="memberPhoto" class="photo-preview" alt="Member Photo">
+                <div class="photo-label">সদস্য</div>
+            </div>
+            <div class="photo-box">
+                <input type="file" accept="image/*" onchange="previewImage(this, 'nomineePhoto')" />
+                <div class="upload-placeholder">ছবি আপলোড করুন<br>(নমিনি)</div>
+                <img id="nomineePhoto" class="photo-preview" alt="Nominee Photo">
+                <div class="photo-label">নমিনি</div>
+            </div>
+        </div>
+
+        <!-- Member Information -->
+        <section class="section">
+            <div class="section-title">সদস্যের তথ্য</div>
+            <div class="form-grid">
+                <div class="form-group full-width">
+                    <label>নাম</label>
+                    <input type="text" id="memberName" class="input-field" placeholder="সম্পূর্ণ নাম লিখুন" oninput="updatePrintValue(this, 'printMemberName')">
+                    <div class="print-value" id="printMemberName"></div>
+                </div>
+                <div class="form-group">
+                    <label>ইমেইল</label>
+                    <input type="text" id="memberEmail" class="input-field" placeholder="example@email.com" oninput="updatePrintValue(this, 'printMemberEmail')">
+                    <div class="print-value" id="printMemberEmail"></div>
+                </div>
+                <div class="form-group">
+                    <label>ফোন নম্বর</label>
+                    <input type="text" id="memberPhone" class="input-field" placeholder="০১৭১২৩৪৫৬৭৮৯" oninput="updatePrintValue(this, 'printMemberPhone')">
+                    <div class="print-value" id="printMemberPhone"></div>
+                </div>
+                <div class="form-group">
+                    <label>জন্ম তারিখ</label>
+                    <input type="text" id="memberDob" class="input-field" placeholder="০১/০১/২০০০" oninput="updatePrintValue(this, 'printMemberDob')">
+                    <div class="print-value" id="printMemberDob"></div>
+                </div>
+                <div class="form-group">
+                    <label>জাতীয় পরিচয়পত্র নম্বর</label>
+                    <input type="text" id="memberNid" class="input-field" placeholder="NID নম্বর" oninput="updatePrintValue(this, 'printMemberNid')">
+                    <div class="print-value" id="printMemberNid"></div>
+                </div>
+                <div class="form-group full-width">
+                    <label>পেশা</label>
+                    <input type="text" id="memberProfession" class="input-field" placeholder="বর্তমান পেশা" oninput="updatePrintValue(this, 'printMemberProfession')">
+                    <div class="print-value" id="printMemberProfession"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Address Section - গ্রাম টু জেলা -->
+        <section class="section">
+            <div class="section-title">ঠিকানা</div>
+            <div class="address-grid">
+                <div class="form-group">
+                    <label>গ্রাম</label>
+                    <input type="text" id="village" class="input-field" placeholder="গ্রামের নাম" oninput="updatePrintValue(this, 'printVillage')">
+                    <div class="print-value" id="printVillage"></div>
+                </div>
+                <div class="form-group">
+                    <label>পোস্ট অফিস</label>
+                    <input type="text" id="postOffice" class="input-field" placeholder="পোস্ট অফিস" oninput="updatePrintValue(this, 'printPostOffice')">
+                    <div class="print-value" id="printPostOffice"></div>
+                </div>
+                <div class="form-group">
+                    <label>ইউনিয়ন</label>
+                    <input type="text" id="union" class="input-field" placeholder="ইউনিয়নের নাম" oninput="updatePrintValue(this, 'printUnion')">
+                    <div class="print-value" id="printUnion"></div>
+                </div>
+                <div class="form-group">
+                    <label>উপজেলা</label>
+                    <input type="text" id="upazila" class="input-field" placeholder="উপজেলার নাম" oninput="updatePrintValue(this, 'printUpazila')">
+                    <div class="print-value" id="printUpazila"></div>
+                </div>
+                <div class="form-group">
+                    <label>জেলা</label>
+                    <input type="text" id="district" class="input-field" placeholder="জেলার নাম" oninput="updatePrintValue(this, 'printDistrict')">
+                    <div class="print-value" id="printDistrict"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Nominee Information -->
+        <section class="section">
+            <div class="section-title">নমিনির তথ্য</div>
+            <div class="form-grid">
+                <div class="form-group full-width">
+                    <label>নাম</label>
+                    <input type="text" id="nomineeName" class="input-field" placeholder="নমিনির সম্পূর্ণ নাম" oninput="updatePrintValue(this, 'printNomineeName')">
+                    <div class="print-value" id="printNomineeName"></div>
+                </div>
+                <div class="form-group">
+                    <label>সম্পর্ক</label>
+                    <input type="text" id="nomineeRelation" class="input-field" placeholder="সদস্যের সাথে সম্পর্ক" oninput="updatePrintValue(this, 'printNomineeRelation')">
+                    <div class="print-value" id="printNomineeRelation"></div>
+                </div>
+                <div class="form-group">
+                    <label>ফোন নম্বর</label>
+                    <input type="text" id="nomineePhone" class="input-field" placeholder="নমিনির ফোন নম্বর" oninput="updatePrintValue(this, 'printNomineePhone')">
+                    <div class="print-value" id="printNomineePhone"></div>
+                </div>
+                <div class="form-group">
+                    <label>জন্ম তারিখ</label>
+                    <input type="text" id="nomineeDob" class="input-field" placeholder="০১/০১/২০০০" oninput="updatePrintValue(this, 'printNomineeDob')">
+                    <div class="print-value" id="printNomineeDob"></div>
+                </div>
+                <div class="form-group">
+                    <label>জাতীয় পরিচয়পত্র নম্বর</label>
+                    <input type="text" id="nomineeNid" class="input-field" placeholder="নমিনির NID" oninput="updatePrintValue(this, 'printNomineeNid')">
+                    <div class="print-value" id="printNomineeNid"></div>
+                </div>
+                <div class="form-group full-width">
+                    <label>ঠিকানা</label>
+                    <input type="text" id="nomineeAddress" class="input-field" placeholder="নমিনির সম্পূর্ণ ঠিকানা" oninput="updatePrintValue(this, 'printNomineeAddress')">
+                    <div class="print-value" id="printNomineeAddress"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Signature Section - শুধু সদস্যের স্বাক্ষর -->
+        <section class="signature-section">
+            <div class="signature-box">
+                <div class="signature-line"></div>
+                <div class="signature-label">সদস্যের স্বাক্ষর</div>
+                <div class="signature-meta">তারিখ: <span id="sigDate"></span></div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="action-bar">
+        <button class="btn btn-reset" onclick="resetForm()">ফর্ম রিসেট</button>
+        <button class="btn btn-print" onclick="printDocument()">প্রিন্ট / PDF সংরক্ষণ</button>
+    </div>
+
+    <script>
+        // ====================
+        // INITIALIZATION
+        // ====================
+        document.addEventListener('DOMContentLoaded', function() {
+            setCurrentDate();
+        });
+
+        // ====================
+        // SET CURRENT DATE
+        // ====================
+        function setCurrentDate() {
+            const now = new Date();
+            const months = ['জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'];
+            const day = now.getDate();
+            const month = months[now.getMonth()];
+            const year = now.getFullYear();
+            const dateStr = day + ' ' + month + ', ' + year;
+            
+            document.getElementById('sigDate').textContent = dateStr;
+        }
+
+        // ====================
+        // UPDATE PRINT VALUE
+        // ====================
+        function updatePrintValue(input, printId) {
+            const printElement = document.getElementById(printId);
+            if (printElement) {
+                printElement.textContent = input.value;
+            }
+        }
+
+        // ====================
+        // IMAGE PREVIEW
+        // ====================
+        function previewImage(input, imgId) {
+            const file = input.files[0];
+            const img = document.getElementById(imgId);
+            const placeholder = input.nextElementSibling;
+            
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    img.src = e.target.result;
+                    img.style.display = 'block';
+                    if(placeholder) placeholder.style.display = 'none';
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // ====================
+        // PRINT FUNCTIONALITY
+        // ====================
+        function printDocument() {
+            // Sync all values before print
+            const inputs = document.querySelectorAll('.input-field');
+            inputs.forEach(input => {
+                const printId = input.getAttribute('oninput').match(/'([^']+)'/)[1];
+                updatePrintValue(input, printId);
+            });
+            
+            // Add print mode class
+            document.body.classList.add('print-preview-mode');
+            
+            // Small delay to ensure rendering
+            setTimeout(() => {
+                window.print();
+                
+                // Remove class after print
+                setTimeout(() => {
+                    document.body.classList.remove('print-preview-mode');
+                }, 100);
+            }, 100);
+        }
+
+        // ====================
+        // RESET FORM
+        // ====================
+        function resetForm() {
+            if(confirm('আপনি কি নিশ্চিত যে ফর্ম রিসেট করতে চান?')) {
+                // Clear all inputs
+                const inputs = document.querySelectorAll('.input-field');
+                inputs.forEach(input => input.value = '');
+                
+                // Clear all print values
+                const printValues = document.querySelectorAll('.print-value');
+                printValues.forEach(pv => pv.textContent = '');
+                
+                // Reset photos
+                document.getElementById('memberPhoto').style.display = 'none';
+                document.getElementById('memberPhoto').src = '';
+                document.getElementById('nomineePhoto').style.display = 'none';
+                document.getElementById('nomineePhoto').src = '';
+                
+                // Show placeholders
+                document.querySelectorAll('.upload-placeholder').forEach(el => el.style.display = 'block');
+                
+                // Scroll to top
+                window.scrollTo(0, 0);
+            }
+        }
+    </script>
+</body>
+</html>
